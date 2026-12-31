@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs before each commit, once enabled with: git config core.hooksPath .githooks
+set -e
+python3 tools/repo_check.py
+if command -v gitleaks >/dev/null; then
+  gitleaks git --staged --redact --no-banner .
+else
+  echo "gitleaks is not installed, so secrets are only checked after the push" >&2
+fi
