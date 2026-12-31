@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Never publish these: this repo is public ---
+# Secrets
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.sops.*
+kubeconfig*
+# Data, checkpoints and model weights belong on storage, not in Git
+/data/
+/datasets/
+/checkpoints/
+/models/
+/outputs/
+/runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+*.onnx
+*.bin
+*.npy
+*.npz
+*.pkl
+*.parquet
+*.arrow
+events.out.tfevents.*
