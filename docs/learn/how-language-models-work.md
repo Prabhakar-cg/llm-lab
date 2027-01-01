@@ -2,7 +2,7 @@
 type: learn
 description: What a language model does when it writes, and how training makes it better at guessing the next piece of text.
 time: 8 min read
-updated: 1 January 2027
+checked: 1 January 2027
 ---
 
 # How a language model works
@@ -21,37 +21,48 @@ text and finishing work. Once you understand this loop, the rest of the handbook
 
 ### Writing: guess, add, repeat
 
-```mermaid
-flowchart LR
-  A["Text so far<br/>Once upon a"] --> B["Split into<br/>tokens"]
-  B --> C["Model scores<br/>every possible<br/>next token"]
-  C --> D["Pick one<br/>time"]
-  D -->|"add it to the text"| A
-```
+Press **Next** to follow one guess. The numbers are real: they come from our
+[next-character experiment](../experiments/next-character.md), which guesses one letter at a time.
 
-1. The text is split into **tokens**: whole words or parts of words. Each token has a number, because a model can only
-   calculate with numbers.
-2. The model gives every token it knows a probability of coming next. After "Once upon a", "time" should score high and
-   "spoon" should score low.
-3. One token is picked. Always taking the top one gives dull, repetitive text, so there is usually a little chance involved.
-4. The token joins the text and the loop starts again.
+<div class="walk" data-scene="letters" data-frames="writing" markdown>
+
+1. **Look back.** The model reads the text so far. This tiny one sees only the last three letters, which are underlined.
+   A large model sees thousands of words.
+2. **Score every option.** It gives each possible next letter a chance. After " be", a space is most likely. The five best options are shown.
+3. **Pick one.** Here the space wins. Usually there is some luck in the pick, because always taking the top option gives
+   dull text that repeats itself.[^dull]
+4. **Add it and start again.** The space is now part of the text. The model looks at the last three letters again and gets
+   new chances.
+5. **Keep going.** After 60 more rounds you can read words, a name in capitals and a new line, but no meaning. A bigger
+   model that sees more text does the same thing much better.
+
+</div>
+
+Real language models don't guess letters. They guess **tokens**, which are whole words or parts of words. Each token has a
+number, because a model can only calculate with numbers.
 
 ### Learning: guess, compare, adjust
 
-A new model is filled with random numbers, so its guesses are random too. Training repeats four steps, many thousands of times:
+A new model knows nothing, so every option gets the same chance. Training then repeats one small correction many times:
+guess the next letter, compare the guess with the real one, and nudge the model's numbers to be a little less wrong.
 
-```mermaid
-flowchart LR
-  A["Show it<br/>real text"] --> B["It guesses each<br/>next token"]
-  B --> C["Measure how<br/>wrong it was<br/>(the loss)"]
-  C --> D["Nudge every number<br/>to be less wrong"]
-  D --> A
-```
+The **loss** says how wrong the guesses are. It is the average surprise at the real next letter. Zero would mean certain and
+right every time, so lower is better.
 
-The **loss** is one number that says how surprised the model was by the real next token. Zero would mean that it was
-certain and right every time. Lower is better, and you will watch this number fall while your model trains.
+Watch a tiny model learn what follows the letter "t":
 
-Nobody labels the text. The right answer is always the token that really came next, so any text can be used for training.
+<div class="walk" data-scene="letters" data-frames="learning" markdown>
+
+1. **Before training.** All 65 characters get the same chance, 1.5% each. The loss is 4.17, which is what blind guessing gives.
+2. **After 1 round.** It has seen that "h" often follows "t", and has moved a little in that direction.
+3. **After 10 rounds.** "h" and the space have pulled ahead. The loss is falling fast.
+4. **After 100 rounds.** It knows the common pairs, such as "th" and "to". Most of the progress is made.
+5. **After 1,000 rounds.** Ten times as much training changed little. With only one letter to look at, this model can't get
+   much better. To improve, it needs to see more text at once.
+
+</div>
+
+Nobody has to label the text. The right answer is always what really came next, so any text can be used for training.
 
 ### Checking: use text it has never seen
 
@@ -60,15 +71,26 @@ loss keeps falling on the training text but rises on the kept text, the model is
 
 ## Try it
 
-You can see guessing and overfitting without any AI software. The
-[next-character experiment](../experiments/next-character.md) only counts letters, takes seconds to run, and shows both.
+This is the same tiny model, running in your browser. It learned from Shakespeare and sees only the last three letters.
+Type something, or let it write:
+
+<div class="next-letter" data-start="The king" markdown>
+
+This box needs JavaScript. You can run the same model yourself with the
+[next-character experiment](../experiments/next-character.md).
+
+</div>
+
+Try a name such as "Juliet", then something Shakespeare never wrote, such as "pizza". What does it do when it has never seen
+your letters?
 
 ## Check yourself
 
 ??? question "Why does a model that only guesses the next token seem to know facts?"
 
-    Guessing well often needs the fact. To finish "The capital of France is", the best guess is "Paris". The facts are a
-    side effect of good guessing, which is also why a model can be confidently wrong.
+    Guessing well often needs the fact. To finish "The capital of France is", the best guess is "Paris". Researchers
+    found that models do pick up facts like this from ordinary text.[^facts] But nothing in the training checks whether a
+    sentence is true, so a model can also be confidently wrong.
 
 ??? question "The training loss is falling. Is the model getting better?"
 
@@ -77,9 +99,18 @@ You can see guessing and overfitting without any AI software. The
 
 ??? question "What is the loss of a model that guesses blindly among 4,096 tokens?"
 
-    About 8.3, the natural logarithm of 4,096. A new model should start near there. If yours starts much higher,
+    About 8.3, the natural logarithm of 4,096. A new model should start near there.[^start] If yours starts much higher,
     something is wrong before training has begun.
 
 ## Next
 
 Read [where five million numbers go](five-million-numbers.md) to see what is inside the model that makes these guesses.
+
+## Sources
+
+[^dull]: Holtzman and others, [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751), 2019.
+[^facts]: Petroni and others, [Language Models as Knowledge Bases?](https://arxiv.org/abs/1909.01066), 2019.
+[^start]: Measured: a new model with the settings of our first model started at 8.37 on random tokens, in PyTorch 2.16.
+
+The numbers in both animations and in the box are made by
+[`demo.py`](https://github.com/Prabhakar-cg/llm-lab/blob/main/experiments/next_character/demo.py) from the experiment's text.

@@ -7,6 +7,7 @@ site_description = "Learn how language models work by building one: explanations
 repo_url = "https://github.com/Prabhakar-cg/llm-lab"
 repo_name = "llm-lab"
 extra_css = ["stylesheets/extra.css"]
+extra_javascript = ["javascripts/walk.js"]
 
 nav = [
   { "Start" = ["index.md", "roadmap.md"] },
@@ -39,6 +40,7 @@ font = false # system fonts, so that readers' browsers don't call Google
 features = [
   "content.code.annotate",
   "content.code.copy",
+  "content.footnote.tooltips",
   "content.tabs.link",
   "navigation.footer",
   "navigation.indexes",
