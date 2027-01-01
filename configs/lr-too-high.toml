@@ -1,0 +1,5 @@
+# Experiment: a learning rate 10 times too high. Expect the loss to jump or stop falling.
+# Short on purpose: the damage shows in the first few thousand steps.
+learning_rate = 1e-2
+min_learning_rate = 1e-3
+steps = 4000

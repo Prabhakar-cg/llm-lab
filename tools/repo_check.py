@@ -20,7 +20,7 @@ SECRET_FILE = re.compile(
     r"(^|/)(\.env(\..+)?|\.netrc|\.npmrc|\.pypirc|id_(rsa|ed25519|ecdsa)|kubeconfig[^/]*|terraform\.tfstate.*"
     r"|kaggle\.json)$|\.(pem|key|p12|pfx|tfvars)$|\.sops\.[^/]+$", re.I)
 DATA_FILE = re.compile(
-    r"\.(pt|pth|ckpt|safetensors|gguf|onnx|bin|npy|npz|pkl|pickle|parquet|arrow|h5)$|(^|/)events\.out\.tfevents\.",
+    r"\.(pt|pth|ckpt|safetensors|gguf|onnx|bin|npy|npz|pkl|pickle|parquet|arrow|h5|tokens)$|(^|/)events\.out\.tfevents\.",
     re.I)
 
 OCTET = r"(?:25[0-5]|2[0-4]\d|1?\d?\d)"

@@ -15,10 +15,13 @@ nav = [
     "learn/index.md",
     "learn/how-language-models-work.md",
     "learn/five-million-numbers.md",
+    "learn/tokens.md",
+    "learn/attention.md",
   ] },
   { "Runbooks" = [
     "runbooks/index.md",
     "runbooks/check-your-gpu.md",
+    "runbooks/train-the-story-model.md",
     "runbooks/run-this-site.md",
   ] },
   { "Fix a problem" = [

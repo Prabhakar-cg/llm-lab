@@ -8,6 +8,9 @@ Learn how language models work by training and fine-tuning them.
 |---|---|
 | `docs/` | The handbook's pages. [How to write one](docs/contribute/index.md) |
 | `templates/` | The fixed template for each kind of page |
+| `notebooks/` | Build and train the story model step by step, in five notebooks |
+| `stories/` | The story model's code, which the notebooks and `train.py` use |
+| `configs/` | One settings file for each training run |
 | `experiments/` | Code behind the experiment pages |
 | `tools/` | Checks that run before each commit and on GitHub |
 

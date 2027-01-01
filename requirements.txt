@@ -1,0 +1,6 @@
+# For the story model and its notebooks. PyTorch is not here: install the right build for your card first
+# (docs/runbooks/check-your-gpu.md). These versions were tested with PyTorch 2.16 and Python 3.12 and 3.13.
+tokenizers==0.23.3  # 1.0 can no longer learn a new tokenizer: its Python package has no trainers
+tensorboard==2.22.0
+matplotlib==3.11.2
+numpy>=2

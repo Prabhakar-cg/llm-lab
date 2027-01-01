@@ -42,7 +42,7 @@ Follow one piece of text through the model. Press **Next**, or click a box:
    similar rows.[^similar]
 2. **Attention** *1,310,720 numbers*<br>Each token looks back at the earlier ones and takes what it needs. In
    "Lily lost her ball, so she cried", this is how "she" can be connected to "Lily".
-3. **MLP** *2,621,440 numbers*<br>Each token is worked on by itself, in two steps of arithmetic with a simple
+3. **MLP** *2,621,440 numbers*<br>Each token is worked on by itself, in two steps of arithmetic with a smooth
    on-off rule between them.[^mlp] More than half of the model is here.
 4. **Score** *no extra numbers*<br>The result is compared with every row of the token table. The closer the match,
    the higher that token's chance of coming next. Using the same table twice saves a million numbers.[^tied]
@@ -62,7 +62,8 @@ Follow one piece of text through the model. Press **Next**, or click a box:
 
 The number of heads is missing from the count. Heads divide the 256 numbers between them, so more heads don't add any.[^heads]
 
-We built this model in PyTorch and counted: 5,114,624, with 8 heads and with 4.
+We built this model in PyTorch, in [`stories/model.py`](https://github.com/Prabhakar-cg/llm-lab/blob/main/stories/model.py),
+and counted: 5,114,624, with 8 heads and with 4, 16 or any other number that divides 256.
 
 ## Try it
 
@@ -103,13 +104,14 @@ Doubling the width costs far more than doubling the layers, because the width is
 
 ## Next
 
-See how far you can get with no model at all in the [next-character experiment](../experiments/next-character.md).
+Read [how text becomes tokens](tokens.md), the first step of the path above.
 
 ## Sources
 
 [^position]: Vaswani and others, [Attention Is All You Need](https://arxiv.org/abs/1706.03762), 2017, section 3.5.
 [^similar]: Mikolov and others, [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781), 2013.
-[^mlp]: The same [2017 paper](https://arxiv.org/abs/1706.03762), section 3.3. Newer models use a smoother rule than on-off.
+[^mlp]: The same [2017 paper](https://arxiv.org/abs/1706.03762), section 3.3, with an on-off rule. Ours uses the smoother
+    [GELU](https://arxiv.org/abs/1606.08415).
 [^tied]: Press and Wolf, [Using the Output Embedding to Improve Language Models](https://arxiv.org/abs/1608.05859), 2016.
 [^heads]: The same [2017 paper](https://arxiv.org/abs/1706.03762), section 3.2.2.
 [^memory]: Measured: in PyTorch 2.16 with 32-bit numbers and the AdamW optimizer: 51 MB for each text of 512 tokens.

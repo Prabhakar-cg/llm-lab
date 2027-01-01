@@ -26,6 +26,23 @@ class HandbookNumbers(unittest.TestCase):
             exec(code, {})  # our own page
         self.assertEqual(out.getvalue().split(), re.findall(r"# ([\d,]+)", code))
 
+    def test_attention_by_hand(self):
+        code = re.search(r"```python\n(.*?)```", page("learn/attention.md"), re.S)[1]
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            exec(code, {})  # our own page
+        self.assertEqual(out.getvalue().splitlines(), re.findall(r"^# (\d .*)$", code, re.M))
+
+    def test_tokens_page(self):
+        sys.path.insert(0, str(ROOT))
+        from stories.tokenizer import learn_merges
+        text = page("learn/tokens.md")
+        sentence = re.search(r'the sentence "(.*?)"', text)[1]
+        steps = re.findall(r"^\d+\. \*\*Merge \d+\*\* \*'(\w+)' \+ '(\w+)', seen (\d+) times\*", text, re.M)
+        self.assertEqual(len(steps), 4)
+        _, merges = learn_merges(sentence, len(steps))
+        self.assertEqual(steps, [(left, right, str(times)) for (left, right), times in merges])
+
     def test_next_character_table(self):
         text = run.load()
         cut = int(len(text) * 0.9)
