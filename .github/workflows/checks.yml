@@ -29,6 +29,15 @@ jobs:
       - name: Test the check itself
         if: ${{ !cancelled() }}
         run: python3 -m unittest discover -s tests
+      - name: Handbook pages follow their templates
+        if: ${{ !cancelled() }}
+        run: python3 tools/docs_check.py
+      - name: The handbook builds, and its links work
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/site-builder"
+          "$RUNNER_TEMP/site-builder/bin/pip" install --quiet --require-hashes -r requirements-docs.txt
+          "$RUNNER_TEMP/site-builder/bin/zensical" build --clean --strict
       - name: No secrets in any commit
         if: ${{ !cancelled() }}
         env:

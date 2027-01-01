@@ -14,6 +14,7 @@ from pathlib import PurePosixPath
 
 MAX_BYTES = 1_000_000
 ALLOW = "repo-check: allow"
+PUBLISH = ".github/workflows/docs.yml"  # puts the handbook on GitHub Pages
 
 SECRET_FILE = re.compile(
     r"(^|/)(\.env(\..+)?|\.netrc|\.npmrc|\.pypirc|id_(rsa|ed25519|ecdsa)|kubeconfig[^/]*|terraform\.tfstate.*"
@@ -61,7 +62,7 @@ def check_notebook(text):
     return []
 
 
-def check_workflow(text):
+def check_workflow(path, text):
     found = []
     code = [re.sub(r"(^|\s)#.*$", "", line) for line in text.splitlines()]
     for number, line in enumerate(code, 1):
@@ -75,6 +76,9 @@ def check_workflow(text):
             found.append(f"line {number}: this trigger gives strangers' pull requests access to the repo")
         if re.search(r"\bsecrets\s*[.\[]|:\s*inherit\b", line):
             found.append(f"line {number}: no secrets in this repo's workflows")
+        scope = re.search(r"([\w-]+)[\"']?\s*:\s*[\"']?write(?:-all)?\b", line)
+        if scope and not (path == PUBLISH and scope[1] in ("pages", "id-token")):
+            found.append(f"line {number}: read-only token; only {PUBLISH} may write, and only to Pages")
     if not any(re.match(r"permissions\s*:", line) for line in code):
         found.append("set permissions at the top level (contents: read)")
     return found
@@ -92,7 +96,7 @@ def check_file(path, data):
     if path.endswith(".ipynb"):
         found += check_notebook(text)
     if re.match(r"\.github/workflows/[^/]+\.ya?ml$", path):
-        found += check_workflow(text)
+        found += check_workflow(path, text)
     return found
 
 

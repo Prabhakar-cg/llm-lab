@@ -1,0 +1,70 @@
+/* Small changes to the theme: one accent colour, the line of facts above each title, and the stage list. */
+[data-md-color-scheme="default"][data-md-color-primary] {
+  --md-primary-fg-color: #0b6b5f;
+  --md-primary-fg-color--light: #2b8a7c;
+  --md-primary-fg-color--dark: #07493f;
+  --md-accent-fg-color: #0b6b5f;
+  --md-accent-fg-color--transparent: #0b6b5f1a;
+  --md-typeset-a-color: #0b6b5f;
+  --ok: #14713d;
+  --todo: #8a5300;
+}
+[data-md-color-scheme="slate"][data-md-color-primary] {
+  --md-primary-fg-color: #5fd0bd;
+  --md-primary-fg-color--light: #8fe0d2;
+  --md-primary-fg-color--dark: #2b8a7c;
+  --md-primary-bg-color: #06231f;
+  --md-accent-fg-color: #5fd0bd;
+  --md-accent-fg-color--transparent: #5fd0bd1f;
+  --md-typeset-a-color: #5fd0bd;
+  --ok: #6fd896;
+  --todo: #f0b45a;
+}
+
+.md-typeset .facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .9rem;
+  margin: 0 0 .5rem;
+  font-size: .68rem;
+  color: var(--md-default-fg-color--light);
+}
+.facts__type { font-weight: 700; color: var(--md-typeset-a-color); }
+.facts__ok { color: var(--ok); }
+.facts__todo { font-weight: 700; color: var(--todo); }
+
+/* The stages, as one numbered line from top to bottom */
+.md-typeset .stages > ol { list-style: none; margin: 1.2rem 0; padding: 0; counter-reset: stage; }
+.md-typeset .stages > ol > li {
+  position: relative;
+  counter-increment: stage;
+  margin: 0;
+  padding: 0 0 1.3rem 2.4rem;
+}
+.md-typeset .stages > ol > li::before {
+  content: counter(stage);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.5rem;
+  line-height: 1.5rem;
+  border-radius: 50%;
+  text-align: center;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color);
+}
+.md-typeset .stages > ol > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: .72rem;
+  top: 1.75rem;
+  bottom: .25rem;
+  width: 1px;
+  background: var(--md-default-fg-color--lighter);
+}
+.md-typeset .stages > ol > li > p { margin: 0 0 .2rem; }
+
+.md-typeset table:not([class]) { font-variant-numeric: tabular-nums; }

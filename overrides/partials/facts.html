@@ -1,0 +1,15 @@
+{#- The line above the title, made from the page's front matter. -#}
+{% set names = {"learn": "Learn", "runbook": "Runbook", "kb": "KB article", "experiment": "Experiment"} %}
+{% if page.meta and page.meta.type in names %}
+  <p class="facts">
+    <span class="facts__type">{{ names[page.meta.type] }}</span>
+    {% if page.meta.time %}<span>{{ page.meta.time }}</span>{% endif %}
+    {% if page.meta.tested == "never" %}
+      <span class="facts__todo">Not tested yet</span>
+    {% elif page.meta.tested %}
+      <span class="facts__ok">Last tested {{ page.meta.tested }}{% if page.meta.tested_on %} on {{ page.meta.tested_on }}{% endif %}</span>
+    {% endif %}
+    {% if page.meta.run %}<span>Run on {{ page.meta.run }}</span>{% endif %}
+    {% if page.meta.updated %}<span>Updated {{ page.meta.updated }}</span>{% endif %}
+  </p>
+{% endif %}
