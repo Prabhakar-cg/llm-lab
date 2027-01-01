@@ -1,0 +1,2 @@
+# Experiment: 2 layers instead of 5. Everything else as in 5m-full.toml: 2,753,792 parameters.
+layers = 2

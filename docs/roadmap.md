@@ -36,8 +36,9 @@ There are four stages and an optional fifth. Each one ends with something that w
 
 ## Where it stands
 
-Stage 1 is being written. Two explanations and a [first experiment](experiments/next-character.md) are ready, and the
-training notebooks come next. Pages for later stages appear when their stage starts.
+Stage 1 is being written. Four explanations, a [first experiment](experiments/next-character.md), the five training
+notebooks and the runbook [Train the story model](runbooks/train-the-story-model.md) are ready. The model hasn't been
+trained on a card yet, so there are no results to show. Pages for later stages appear when their stage starts.
 
 ## Why this order
 

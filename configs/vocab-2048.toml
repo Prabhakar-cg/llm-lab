@@ -1,0 +1,4 @@
+# Experiment: half the vocabulary. Needs its own tokens first: python prepare.py --vocab 2048
+# The loss can't be compared directly with 5m-full: each token now holds less text. Compare the stories, and the loss
+# per character that notebooks/05-results.ipynb works out.
+vocab_size = 2048

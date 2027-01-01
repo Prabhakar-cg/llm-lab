@@ -22,7 +22,8 @@ def problems(path, text):
 
 class RepoCheck(unittest.TestCase):
     def test_file_names(self):
-        for bad in (".env", "a/.env.local", "key.pem", "a/id_ed25519", "x.sops.yaml", "model.safetensors", "a/w.pt"):
+        for bad in (".env", "a/.env.local", "key.pem", "a/id_ed25519", "x.sops.yaml", "model.safetensors", "a/w.pt",
+                    "data/train-4096.tokens"):
             self.assertTrue(problems(bad, ""), bad)
         for good in (".env.example", "train.py", "keys.py", "requirements.txt"):
             self.assertFalse(problems(good, ""), good)

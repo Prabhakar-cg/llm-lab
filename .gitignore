@@ -252,3 +252,4 @@ wandb/
 *.parquet
 *.arrow
 events.out.tfevents.*
+*.tokens

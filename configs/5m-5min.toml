@@ -1,0 +1,5 @@
+# The 5M model for 5 minutes: a test that everything works, and a measure of the speed.
+# At the end it says how long all 20,000 steps of configs/5m-full.toml would take.
+max_minutes = 5
+eval_every = 250
+sample_every = 1000
