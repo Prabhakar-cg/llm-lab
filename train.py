@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.stdout.reconfigure(line_buffering=True)  # each line shows in a job's log at once, not at the end
 from stories.train import main  # noqa: E402
 
 if __name__ == "__main__":
