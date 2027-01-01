@@ -4,6 +4,7 @@
   python3 tools/docs_check.py
 
 The template decides: a page needs the same facts at the top and the same "##" headings in the same order.
+Every page also needs sources: each footnote links to one, or says that we measured, tested or calculated it.
 """
 import re
 import sys
@@ -12,7 +13,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 KINDS = {"learn": "learn", "runbooks": "runbook", "kb": "kb", "experiments": "experiment"}
-DATES = ("tested", "updated", "run")
+DATES = ("tested", "checked", "run")
+RECHECK_DAYS = 180
 
 
 def parse(text):
@@ -31,6 +33,17 @@ def check_date(name, value, today):
     except ValueError:
         return [f"{name}: write the date like 1 January 2027" + (", or never" if name == "tested" else "")]
     return [f"{name}: {value} is in the future"] if day > today else []
+
+
+def check_sources(body):
+    notes = dict(re.findall(r"^\[\^([\w-]+)\]: (.*(?:\n {4}.*)*)", body, re.M))
+    used = set(re.findall(r"\[\^([\w-]+)\](?!:)", body))
+    found = [] if notes else ["no sources: give at least one claim a footnote"]
+    found += [f"[^{name}]: used but not in Sources" for name in sorted(used - set(notes))]
+    found += [f"[^{name}]: in Sources but not used" for name in sorted(set(notes) - used)]
+    found += [f"[^{name}]: needs a link, or start with Measured:, Tested: or Calculated:" for name, text in notes.items()
+              if "](https://" not in text and not re.match(r"(Measured|Tested|Calculated): ", text)]
+    return found
 
 
 def check_page(kind, text, template, today):
@@ -57,7 +70,14 @@ def check_page(kind, text, template, today):
                 found.append(f"step {number} doesn't say what the reader should see")
         if not steps:
             found.append("no steps")
-    return found
+    return found + check_sources(body)
+
+
+def is_old(text, today):
+    """Facts change. This only reminds; it never fails a check, so old pages don't block other work."""
+    checked = parse(text)[0].get("checked", "")
+    return bool(checked) and not check_date("checked", checked, today) and \
+        (today - datetime.strptime(checked, "%d %B %Y").date()).days > RECHECK_DAYS
 
 
 def main():
@@ -73,6 +93,8 @@ def main():
             found += check_page(kind, text, template, date.today())
         elif not parse(text)[0].get("description"):
             found.append("description: missing at the top of the page")
+        if is_old(text, date.today()):
+            print(f"reminder: docs/{path}: check the facts again, the last time was over {RECHECK_DAYS} days ago")
         problems += [f"docs/{path}: {what}" for what in found]
     print("\n".join(problems) or "Every page follows its template.")
     return 1 if problems else 0

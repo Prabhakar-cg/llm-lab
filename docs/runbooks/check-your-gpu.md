@@ -3,6 +3,7 @@ type: runbook
 description: Make sure that the driver, PyTorch and your NVIDIA graphics card work together before you train a model.
 time: 15 min, plus a large download
 tested: never
+checked: 1 January 2027
 ---
 
 # Check that PyTorch can use your GPU
@@ -17,13 +18,25 @@ driver or PyTorch. Without it, training can quietly run on the processor and tak
 | Need | Details |
 |---|---|
 | **Hardware** | An NVIDIA graphics card. 8 GB of memory is plenty for the first model in this handbook. |
-| **Software** | Linux, or Windows with WSL. The NVIDIA driver, Python 3.11 or newer, and about 10 GB of free disk space. |
+| **Software** | Linux, or Windows with WSL. The NVIDIA driver, Python 3.11 or newer, and about 10 GB of free disk space.[^needs] |
 | **Access** | Permission to install software on the computer. |
 | **Knowledge** | You can open a terminal and run a command. |
 
 No NVIDIA card? You can still read every page and run the experiments marked as needing only Python.
 
 ## Steps
+
+Each step tests one more part, so the step that fails tells you where the problem is:
+
+<div class="walk" markdown>
+
+1. **Driver** *step 1*<br>The driver is the program that lets other programs talk to the card. If this fails, nothing after it can work.
+2. **Own place** *step 2*<br>A separate folder for Python packages. If you break something in it, you delete the folder and start again.
+3. **PyTorch** *step 3*<br>The library that does the calculations. It brings its own copy of the NVIDIA libraries it needs.
+4. **Connection** *step 4*<br>PyTorch asks the driver for the card. This is where a missing driver or the wrong PyTorch version shows up.
+5. **Real work** *step 5*<br>The same multiplication on the processor and on the card. Only this proves that the card does the work.
+
+</div>
 
 ### Step 1: See whether the driver finds the card
 
@@ -115,5 +128,14 @@ rm -r ~/ai-env
 | What you see | What to do |
 |---|---|
 | `nvidia-smi: command not found` | The driver is missing. Install it from your system's packages or from NVIDIA, restart, and begin again at step 1. |
-| Step 4 prints an error about CUDA not being available or enabled | You may have a version of PyTorch without graphics card support, or a driver that is too old for it. Repeat step 3 with the exact command from the install page. |
+| Step 4: `Found no NVIDIA driver on your system` | PyTorch is fine, but it can't find the driver. Go back to step 1. |
+| Step 4: another error | You may have a PyTorch version without graphics card support, or a driver that is too old for it. Repeat step 3 with the exact command from the install page. |
 | `CUDA out of memory` | Another program is using the card. See [CUDA out of memory](../kb/cuda-out-of-memory.md). |
+
+## Sources
+
+[^needs]: PyTorch's [install page](https://pytorch.org/get-started/locally/) asks for Python 3.11 or newer. Measured: PyTorch 2.16 and
+    what it brings along took 5.5 GB on Linux.
+
+The commands in steps 3 and 4 were run with PyTorch 2.16 on a computer without an NVIDIA card, which gave the "no driver"
+message above. The results with a card are what we expect, and have not been seen yet.

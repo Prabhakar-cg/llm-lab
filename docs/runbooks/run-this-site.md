@@ -4,6 +4,7 @@ description: Run a copy of this handbook on your own computer, to read it offlin
 time: 5 min
 tested: 1 January 2027
 tested_on: Ubuntu 24.04 with Python 3.13
+checked: 1 January 2027
 ---
 
 # Run this handbook on your computer
@@ -71,13 +72,11 @@ Go to <http://localhost:8000/llm-lab/> in your browser.
 
 !!! success "You should see"
 
-    The home page of this handbook. If you change a file in `docs`, the page updates by itself.
+    The home page of this handbook. If you change a file in `docs`, the page updates by itself.[^serve]
 
 ## Check it worked
 
 Search for "overfitting" on your copy. It should find the page about how a language model works.
-
-Diagrams are drawn by a script from the internet, so without a connection you see their text instead.
 
 ## Undo it
 
@@ -93,6 +92,10 @@ rm -rf llm-lab
 
 | What you see | What to do |
 |---|---|
-| `No module named venv` or `ensurepip is not available` | On Ubuntu or Debian, run `sudo apt install python3-venv` and repeat step 2. |
+| `ensurepip is not available` | On Ubuntu or Debian, run `sudo apt install python3-venv` and repeat step 2. |
 | `Address already in use` | Another program uses port 8000. Run `zensical serve -a localhost:8001` and open that port instead. |
 | `zensical: command not found` | The terminal is new. Go to the folder and run `source .venv/bin/activate` again. |
+
+## Sources
+
+[^serve]: Tested: every command on this page, and the automatic update, with Zensical 0.1.8.

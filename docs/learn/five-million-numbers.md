@@ -2,7 +2,7 @@
 type: learn
 description: What the parameters of a small language model are for, and how to count them yourself.
 time: 10 min read
-updated: 1 January 2027
+checked: 1 January 2027
 ---
 
 # Where five million numbers go
@@ -33,22 +33,21 @@ Five choices fix the size:
 
 ### The path through the model
 
-```mermaid
-flowchart TB
-  T["Tokens"] --> E["Look up 256 numbers<br/>for each token and position"]
-  E --> L
-  subgraph L["One layer, repeated 5 times"]
-    A["Attention<br/>look back at earlier tokens"] --> M["MLP<br/>think about what was found"]
-  end
-  L --> O["Score all 4,096 tokens"]
-```
+Follow one piece of text through the model. Press **Next**, or click a box:
 
-- **Token table:** one row of 256 numbers for each token. Words used in similar ways end up with similar rows.
-- **Position table:** one row for each of the 512 places, so that the model knows the order of the words.
-- **Attention:** lets each token look back at earlier ones. In "Lily lost her ball, so she cried", it is how "she" can
-  be connected to "Lily".
-- **MLP:** two steps of plain arithmetic on each token by itself. It holds more parameters than any other part.
-- **Scoring:** uses the token table again, backwards. Sharing it saves a million parameters.
+<div class="walk" data-repeat="Steps 2 and 3 are one layer. The model goes through them 5 times." markdown>
+
+1. **Look up** *1,179,648 numbers*<br>Each token gets its own row of 256 numbers from the token table, plus a
+   row for its position, so that the model knows the order of the words.[^position] Words used in similar ways end up with
+   similar rows.[^similar]
+2. **Attention** *1,310,720 numbers*<br>Each token looks back at the earlier ones and takes what it needs. In
+   "Lily lost her ball, so she cried", this is how "she" can be connected to "Lily".
+3. **MLP** *2,621,440 numbers*<br>Each token is worked on by itself, in two steps of arithmetic with a simple
+   on-off rule between them.[^mlp] More than half of the model is here.
+4. **Score** *no extra numbers*<br>The result is compared with every row of the token table. The closer the match,
+   the higher that token's chance of coming next. Using the same table twice saves a million numbers.[^tied]
+
+</div>
 
 ### The count
 
@@ -61,7 +60,9 @@ flowchart TB
 | Scaling between steps | 5 × 2 × 256, plus 256 at the end | 2,816 |
 | **Total** | | **5,114,624** |
 
-The number of heads is missing from the count. Heads divide the 256 numbers between them, so more heads don't add any.
+The number of heads is missing from the count. Heads divide the 256 numbers between them, so more heads don't add any.[^heads]
+
+We built this model in PyTorch and counted: 5,114,624, with 8 heads and with 4.
 
 ## Try it
 
@@ -86,20 +87,32 @@ Doubling the width costs far more than doubling the layers, because the width is
 
 ??? question "How much memory do the parameters take?"
 
-    Each is usually stored in 4 bytes, so about 20 MB. Training needs several times that, because it also keeps
-    notes on how to change each parameter, and the results of every layer for the text being read.
+    Each is usually stored in 4 bytes, so about 20 MB. Training needs far more. It also keeps three
+    notes of the same size for each parameter, and the results of every layer. For 64 pieces of text at once, those
+    results took about 3.3 GB.[^memory]
 
 ??? question "Why not make the context 100,000 tokens?"
 
     The position table would grow from 131,072 numbers to over 25 million, which is five times the whole model. Attention
-    would also compare every token with every earlier one, so the work grows with the square of the length.
+    would also compare every token with every earlier one, so the work grows with the square of the length.[^square]
 
 ??? question "Is five million a lot?"
 
-    No. Well-known chat models have billions. It is enough for one narrow job, though:
-    [the TinyStories paper](https://arxiv.org/abs/2305.07759) found that models under 10 million parameters can write
-    short, fluent stories when they are trained only on simple ones.
+    No. GPT-3, from 2020, already had 175 billion.[^gpt3] It is enough for one narrow job, though: models under 10 million
+    parameters can write short, fluent stories when they are trained only on simple ones.[^stories]
 
 ## Next
 
 See how far you can get with no model at all in the [next-character experiment](../experiments/next-character.md).
+
+## Sources
+
+[^position]: Vaswani and others, [Attention Is All You Need](https://arxiv.org/abs/1706.03762), 2017, section 3.5.
+[^similar]: Mikolov and others, [Efficient Estimation of Word Representations in Vector Space](https://arxiv.org/abs/1301.3781), 2013.
+[^mlp]: The same [2017 paper](https://arxiv.org/abs/1706.03762), section 3.3. Newer models use a smoother rule than on-off.
+[^tied]: Press and Wolf, [Using the Output Embedding to Improve Language Models](https://arxiv.org/abs/1608.05859), 2016.
+[^heads]: The same [2017 paper](https://arxiv.org/abs/1706.03762), section 3.2.2.
+[^memory]: Measured: in PyTorch 2.16 with 32-bit numbers and the AdamW optimizer: 51 MB for each text of 512 tokens.
+[^square]: The same [2017 paper](https://arxiv.org/abs/1706.03762), table 1.
+[^gpt3]: Brown and others, [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165), 2020.
+[^stories]: Eldan and Li, [TinyStories](https://arxiv.org/abs/2305.07759), 2023.

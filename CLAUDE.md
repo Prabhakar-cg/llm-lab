@@ -11,4 +11,6 @@
   exception is the publish job in `.github/workflows/docs.yml`, which may write to GitHub Pages and nothing else.
 - Handbook pages in `docs/` follow the templates in `templates/` (`python3 tools/docs_check.py`). Public pages say what a
   reader needs in general terms, never which machines are used here. Set `tested` only after following the page to the end.
+- Every claim on a page needs a source that was opened and read, or a measurement made here. Set `checked` only after checking
+  every claim again. Numbers that come from code in this repo are made again in `tests/test_handbook_numbers.py`.
 - Run `git config core.hooksPath .githooks` after cloning, and never skip the hook or weaken a check to get a commit in.

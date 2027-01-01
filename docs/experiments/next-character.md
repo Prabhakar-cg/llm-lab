@@ -2,6 +2,7 @@
 type: experiment
 description: A model that only counts letters, and how more context first helps it and then makes it memorise.
 run: 1 January 2027
+checked: 1 January 2027
 ---
 
 # Guess the next character by counting
@@ -17,7 +18,7 @@ counts as its guess. That makes it a fair starting line: a real model should bea
 
 | Setting | Value |
 |---|---|
-| Text | Tiny Shakespeare, 1,115,394 characters, 65 of them different |
+| Text | Tiny Shakespeare,[^text] 1,115,394 characters, 65 of them different |
 | Used for counting | The first 90% |
 | Kept aside for testing | The last 10% |
 | Context | 0 to 8 characters |
@@ -26,6 +27,8 @@ counts as its guess. That makes it a fair starting line: a real model should bea
 
 The **loss** is the average surprise at the character that really came next. Lower is better. Guessing blindly among 65
 characters gives 4.17.
+
+Before you read on, make a guess: how many characters of context will work best on new text? One, three, or all eight?
 
 ## Result
 
@@ -64,13 +67,14 @@ My comfort, which be for that that you
 ## What it showed
 
 - **A little context helps a lot.** Going from none to three characters cut the loss on new text almost in half.
-- **More context turns into memorising.** With eight characters, the program stores over half a million contexts. Most
-  pieces of new text aren't among them, so it has nothing to go on. This is overfitting, visible in one table.
+- **More context turns into memorising.** With eight characters, the program stores over half a million contexts. Half of
+  the time, new text has eight characters that aren't among them, so it has nothing to go on.[^unseen] This is overfitting,
+  visible in one table.
 - **Counting can't share what it learns.** To this program, "the cat" and "the dog" have nothing in common. A neural
   network can treat them as similar, and that is the main reason to build one.
 
-The loss on the counted text also rises a little after five characters. That comes from the 0.1 added to every count: it
-matters more when each context was seen only once or twice.
+The loss on the counted text also rises a little after five characters. That comes from the 0.1 added to every count, which
+matters more when a context was seen only once or twice. With 0.001 it keeps falling, to 0.42 at eight characters.
 
 These losses are per character. The story model will work with whole tokens, so its loss can't be compared with these.
 
@@ -86,3 +90,9 @@ python3 experiments/next_character/run.py
 
 The text and the random choices are fixed, so you should get the same table. The code is in
 [`experiments/next_character/run.py`](https://github.com/Prabhakar-cg/llm-lab/blob/main/experiments/next_character/run.py).
+
+## Sources
+
+[^text]: The [file](https://github.com/karpathy/char-rnn/tree/master/data/tinyshakespeare) from Andrej Karpathy's char-rnn project. The
+    program checks that it is exactly the same file.
+[^unseen]: Measured: 49.7% of the eight-character contexts in the new text. With three characters it is 1.4%.
