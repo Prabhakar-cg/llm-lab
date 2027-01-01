@@ -27,11 +27,9 @@ put "Actions: outsiders' runs wait for approval" PUT /actions/permissions/fork-p
 {"approval_policy": "all_external_contributors"}
 J
 
-if ! gh api --silent "repos/$repo/pages" 2>/dev/null; then
-  put "Pages: on" POST /pages <<<'{"build_type": "workflow"}'
-fi
-put "Pages: published by the docs workflow, on its own address" PUT /pages <<'J'
-{"build_type": "workflow", "cname": "handbook.oceans3.dev"}
+if gh api --silent "repos/$repo/pages" 2>/dev/null; then method=PUT; else method=POST; fi
+put "Pages: the handbook is published by the docs workflow" "$method" /pages <<'J'
+{"build_type": "workflow"}
 J
 
 put "private vulnerability reports" PUT /private-vulnerability-reporting </dev/null
