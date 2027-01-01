@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% include "partials/facts.html" %}
+  {{ super() }}
+{% endblock %}
+
+{#- The theme would load the newest Mermaid 12 on its own. This loads one fixed version first, and the
+    browser refuses it if the file ever differs. -#}
+{% block scripts %}
+  {% if 'class="mermaid"' in page.content %}
+    <script src="https://unpkg.com/mermaid@12.4.1/dist/mermaid.min.js" crossorigin="anonymous"
+      integrity="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO"></script>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

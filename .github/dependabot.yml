@@ -1,5 +1,4 @@
-# Weekly pull requests for newer versions of the pinned Actions.
-# When a requirements file is added, add a "pip" entry here too.
+# Weekly pull requests for newer versions of the pinned Actions and of the handbook's site builder.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -12,4 +11,15 @@ updates:
       prefix: ci
     groups:
       actions:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: docs
+    groups:
+      site-builder:
         patterns: ["*"]

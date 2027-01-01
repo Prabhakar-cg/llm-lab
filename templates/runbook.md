@@ -1,0 +1,47 @@
+---
+type: runbook
+description: One sentence that says what the reader will have done. Search shows it.
+time: 15 min
+tested: never
+---
+
+# Do one thing
+
+## Purpose
+
+What this does, and when to use it.
+
+## What you need
+
+| | |
+|---|---|
+| **Hardware** | In general terms, such as "an NVIDIA card with 8 GB of memory". Never describe your own machines. |
+| **Software** | Names and lowest versions. |
+| **Access** | Accounts or permissions. |
+| **Knowledge** | What the reader should be able to do already. |
+
+## Steps
+
+### Step 1: Start with a verb
+
+```sh
+one-command --at-a-time
+```
+
+!!! success "You should see"
+
+    What tells the reader that this step worked.
+
+## Check it worked
+
+One check for the whole runbook.
+
+## Undo it
+
+How to get back to where the reader began. If that isn't possible, say so here and before the step that can't be undone.
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| The exact message | The fix, or a link to a KB article |

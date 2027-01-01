@@ -51,6 +51,13 @@ class RepoCheck(unittest.TestCase):
             repo_check.clear_notebooks([path])
             self.assertFalse(problems("a.ipynb", path.read_text()))
 
+    def test_only_the_publish_workflow_may_write(self):
+        pages = WORKFLOW + "    permissions:\n      pages: write\n      id-token: write\n"
+        self.assertFalse(problems(repo_check.PUBLISH, pages))
+        self.assertTrue(problems(".github/workflows/a.yml", pages))
+        for bad in ("contents: write", "{contents: write}", "permissions: write-all"):
+            self.assertTrue(problems(repo_check.PUBLISH, WORKFLOW + f"    {bad}\n"), bad)
+
     def test_workflows(self):
         path = ".github/workflows/a.yml"
         self.assertFalse(problems(path, WORKFLOW))

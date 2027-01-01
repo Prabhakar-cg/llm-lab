@@ -1,6 +1,15 @@
 # llm-lab
 
-train/fine tune models
+Learn how language models work by training and fine-tuning them.
+
+**[Read the handbook](https://prabhakar-cg.github.io/llm-lab/)**: explanations, step-by-step runbooks, fixes and experiments.
+
+| Folder | What is in it |
+|---|---|
+| `docs/` | The handbook's pages. [How to write one](docs/contribute/index.md) |
+| `templates/` | The fixed template for each kind of page |
+| `experiments/` | Code behind the experiment pages |
+| `tools/` | Checks that run before each commit and on GitHub |
 
 ## Before your first commit
 
