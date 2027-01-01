@@ -2,7 +2,8 @@
 type: runbook
 description: Run a copy of this handbook on your own computer, to read it offline or preview a page you are writing.
 time: 5 min
-tested: never
+tested: 1 January 2027
+tested_on: Ubuntu 24.04 with Python 3.13
 ---
 
 # Run this handbook on your computer
@@ -13,7 +14,7 @@ Read the handbook without an internet connection, or see how a page you are writ
 
 ## What you need
 
-| | |
+| Need | Details |
 |---|---|
 | **Hardware** | Any computer. No graphics card is needed. |
 | **Software** | Linux, macOS, or Windows with WSL. Git, and Python 3.11 or newer. |
@@ -52,7 +53,7 @@ pip install --require-hashes -r requirements-docs.txt
 
 !!! success "You should see"
 
-    A last line that starts with `Successfully installed` and includes `zensical`.
+    A line that starts with `Successfully installed` and includes `zensical`.
 
 ### Step 4: Start the site
 

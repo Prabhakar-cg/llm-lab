@@ -1,7 +1,8 @@
 ---
 type: kb
 description: Git refuses a commit because a notebook still holds output. Why this repo does that, and the one command that fixes it.
-tested: never
+tested: 1 January 2027
+tested_on: Ubuntu 24.04 with Python 3.13
 ---
 
 # A notebook is refused when you commit

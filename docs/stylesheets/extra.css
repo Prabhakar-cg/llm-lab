@@ -1,5 +1,5 @@
 /* Small changes to the theme: one accent colour, the line of facts above each title, and the stage list. */
-:root, [data-md-color-scheme="default"] {
+[data-md-color-scheme="default"][data-md-color-primary] {
   --md-primary-fg-color: #0b6b5f;
   --md-primary-fg-color--light: #2b8a7c;
   --md-primary-fg-color--dark: #07493f;
@@ -9,7 +9,7 @@
   --ok: #14713d;
   --todo: #8a5300;
 }
-[data-md-color-scheme="slate"] {
+[data-md-color-scheme="slate"][data-md-color-primary] {
   --md-primary-fg-color: #5fd0bd;
   --md-primary-fg-color--light: #8fe0d2;
   --md-primary-fg-color--dark: #2b8a7c;

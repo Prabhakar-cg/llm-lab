@@ -14,7 +14,7 @@ driver or PyTorch. Without it, training can quietly run on the processor and tak
 
 ## What you need
 
-| | |
+| Need | Details |
 |---|---|
 | **Hardware** | An NVIDIA graphics card. 8 GB of memory is plenty for the first model in this handbook. |
 | **Software** | Linux, or Windows with WSL. The NVIDIA driver, Python 3.11 or newer, and about 10 GB of free disk space. |
@@ -57,7 +57,7 @@ pip install torch
 
 !!! success "You should see"
 
-    A last line that starts with `Successfully installed` and includes `torch`.
+    A line that starts with `Successfully installed` and includes `torch`.
 
 ### Step 4: Ask PyTorch whether it sees the card
 

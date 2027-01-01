@@ -36,11 +36,11 @@ Five choices fix the size:
 ```mermaid
 flowchart TB
   T["Tokens"] --> E["Look up 256 numbers<br/>for each token and position"]
-  E --> A["Attention<br/>look back at earlier tokens"]
+  E --> L
   subgraph L["One layer, repeated 5 times"]
-    A --> M["MLP<br/>think about what was found"]
+    A["Attention<br/>look back at earlier tokens"] --> M["MLP<br/>think about what was found"]
   end
-  M --> O["Score all 4,096 tokens"]
+  L --> O["Score all 4,096 tokens"]
 ```
 
 - **Token table:** one row of 256 numbers for each token. Words used in similar ways end up with similar rows.

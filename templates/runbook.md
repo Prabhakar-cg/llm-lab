@@ -13,7 +13,7 @@ What this does, and when to use it.
 
 ## What you need
 
-| | |
+| Need | Details |
 |---|---|
 | **Hardware** | In general terms, such as "an NVIDIA card with 8 GB of memory". Never describe your own machines. |
 | **Software** | Names and lowest versions. |
