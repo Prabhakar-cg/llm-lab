@@ -67,7 +67,7 @@ zensical serve
 
 ### Step 5: Open it
 
-Go to <http://localhost:8000/llm-lab/> in your browser.
+Go to <http://localhost:8000/> in your browser.
 
 !!! success "You should see"
 

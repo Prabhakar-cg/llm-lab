@@ -1,8 +1,8 @@
-# The public AI handbook: https://prabhakar-cg.github.io/llm-lab/
+# The public AI handbook: https://handbook.oceans3.dev/
 # Preview it with the runbook docs/runbooks/run-this-site.md.
 [project]
 site_name = "AI handbook"
-site_url = "https://prabhakar-cg.github.io/llm-lab/"
+site_url = "https://handbook.oceans3.dev/"
 site_description = "Learn how language models work by building one: explanations, step-by-step runbooks, fixes and experiments."
 repo_url = "https://github.com/Prabhakar-cg/llm-lab"
 repo_name = "llm-lab"

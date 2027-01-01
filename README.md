@@ -2,7 +2,7 @@
 
 Learn how language models work by training and fine-tuning them.
 
-**[Read the handbook](https://prabhakar-cg.github.io/llm-lab/)**: explanations, step-by-step runbooks, fixes and experiments.
+**[Read the handbook](https://handbook.oceans3.dev/)**: explanations, step-by-step runbooks, fixes and experiments.
 
 | Folder | What is in it |
 |---|---|
